@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعلم . تدرب — تطبيقات الحلقات</title>
+<meta name="description" content="تطبيقات حلقات قناة تعلم . تدرب: تعلّم الذكاء الاصطناعي من الصفر، وطبّقه بيدك في كل حلقة.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
+<style>
+  :root{
+    --bg:#061238; --deep:#000626; --alt:#0A1A4A; --panel:#0E2263; --line:#1D3F8F;
+    --blue:#2F6FD6; --sky:#4EB1FE; --ice:#9FD3FF; --text:#E3EAF7; --muted:#8FA3C8; --white:#F2F5FB;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  .hero{background:var(--deep);position:relative;overflow:hidden;padding:64px 0 56px;text-align:center}
+  .hero .ta{position:absolute;inset:auto auto -120px -60px;font-size:520px;font-weight:900;line-height:1;color:var(--white);opacity:.04;pointer-events:none;user-select:none}
+  .hero img{width:132px;height:132px;border-radius:32px;display:block;margin:0 auto 20px;box-shadow:0 12px 40px rgba(47,111,214,.35)}
+  .hero h1{font-size:48px;font-weight:900;margin:0;color:var(--white);line-height:1.4}
+  .hero .tag{font-size:22px;color:#C3D2EE;margin:8px 0 0}
+  .hero .sub{font-size:16px;color:var(--muted);margin:6px 0 0}
+  .social{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .social a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:16px;
+    padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--white)}
+  .social a:hover,.social a:focus-visible{border-color:var(--sky);outline:none}
+  .social svg{width:20px;height:20px}
+
+  main{padding:48px 0 32px}
+  h2{font-size:28px;font-weight:800;margin:0 0 6px;color:var(--white)}
+  .lead{color:var(--muted);margin:0 0 24px;font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .app{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .app .ep{font-size:14px;font-weight:700;color:var(--sky);margin:0}
+  .app h3{font-size:24px;font-weight:800;margin:0;color:var(--white);line-height:1.4}
+  .app .topic{font-size:15px;color:var(--ice);margin:0}
+  .app p.desc{font-size:15px;color:#B9C8E6;margin:0;flex:1}
+  .terms{display:flex;gap:6px;flex-wrap:wrap}
+  .terms span{direction:ltr;font-size:13px;font-weight:700;color:var(--ice);background:var(--alt);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .btn{display:inline-block;text-align:center;text-decoration:none;font-weight:800;font-size:17px;background:var(--blue);color:#fff;border-radius:12px;padding:10px 18px;margin-top:6px}
+  .btn:hover,.btn:focus-visible{background:#3B7FE8;outline:2px solid var(--sky);outline-offset:2px}
+  .soon{border-style:dashed;justify-content:center;align-items:center;text-align:center;color:var(--muted);min-height:180px}
+  .soon b{color:var(--white);font-size:18px}
+
+  .note{margin-top:32px;background:var(--alt);border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:15px;color:#B9C8E6}
+  footer{border-top:1px solid var(--line);padding:22px 0 30px;text-align:center;color:var(--muted);font-size:14px}
+  footer img{width:28px;height:28px;border-radius:8px;vertical-align:middle;margin-left:8px}
+  @media (max-width:560px){ .hero h1{font-size:38px} .hero .tag{font-size:18px} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="ta" aria-hidden="true">ت</div>
+  <div class="wrap">
+    <img src="assets/icon.png" alt="أيقونة قناة تعلم . تدرب">
+    <h1>تعلم . تدرب</h1>
+    <p class="tag">تعلّم الذكاء الاصطناعي من الصفر، وطبّقه بيدك في كل حلقة.</p>
+    <p class="sub">هنا تلقى تطبيقات الحلقات كلها… جرّبها بنفسك مباشرة في المتصفح.</p>
+    <nav class="social" aria-label="حسابات القناة">
+      <a href="https://www.youtube.com/@taallamtadarrab" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>
+        القناة على YouTube
+      </a>
+      <a href="https://www.tiktok.com/@taallamtadarrab" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 15.5V8.5l6 3.5z" fill="currentColor"/></svg>
+        الشورتس على تيك توك
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>تطبيقات الحلقات</h2>
+  <p class="lead">كل حلقة فيها تطبيق صغير تبنيه وتجربه بنفسك. حلقات جديدة ٣ إلى ٤ مرات في الأسبوع.</p>
+
+  <div class="grid">
+    <article class="app">
+      <p class="ep">الحلقة ١</p>
+      <h3>مقياس المزاج</h3>
+      <p class="topic">وش هو الذكاء الاصطناعي؟</p>
+      <div class="terms"><span>AI</span><span>Machine Learning</span><span>Deep Learning</span></div>
+      <p class="desc">اكتب تعليق بلهجتك وشوف: مدح ولا ذم؟ جرّب الحكم بالقواعد، وبعدين علّم الكمبيوتر بأمثلتك وشوف الفرق.</p>
+      <a class="btn" href="ep01/">جرّب التطبيق</a>
+    </article>
+
+    <article class="app soon" aria-label="تطبيقات قادمة">
+      <b>تطبيقات جديدة قريباً</b>
+      <span>مع كل حلقة جديدة ينضاف تطبيقها هنا</span>
+    </article>
+  </div>
+
+  <p class="note">كل التطبيقات تشتغل داخل جهازك، وما يُرسَل أي شي تكتبه لأي مكان.</p>
+</main>
+
+<footer>
+  <div class="wrap"><img src="assets/icon.png" alt="">© تعلم . تدرب — جميع الحقوق محفوظة</div>
+</footer>
+
+</body>
+</html>

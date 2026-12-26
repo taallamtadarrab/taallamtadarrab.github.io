@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقياس المزاج — الحلقة ١</title>
+<meta name="claude:search" content="تطبيق عربي صغير يقيس مزاج التعليقات: مدح أو ذم. فيه وضعان: وضع القواعد بقوائم كلمات، ووضع التعلم حيث تصنّف أمثلة فيتعلم منها. واجهة كحلية بفقاعات تعليقات وعدّاد بإبرة. يشبه أدوات تحليل المشاعر.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+  :root{
+    --bg:#061238; --deep:#000626; --panel:#0E2263; --line:#1D3F8F;
+    --blue:#2F6FD6; --sky:#4EB1FE; --ice:#9FD3FF; --text:#E3EAF7; --muted:#8FA3C8;
+    --pos:#3FBF6A; --pos-soft:#DDF5E5; --pos-ink:#1F7A3E;
+    --neg:#F2605A; --neg-soft:#FDE2E0; --neg-ink:#B23A31;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,"Segoe UI",Tahoma,sans-serif}
+  button,input{font-family:inherit}
+  header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--deep);flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:11px}
+  header h1{font-size:22px;margin:0;color:#F2F5FB;font-weight:800}
+  .toggle{margin-right:auto;display:flex;gap:4px;background:var(--panel);border-radius:999px;padding:4px}
+  .toggle button{border:0;background:transparent;color:var(--text);font-size:16px;font-weight:700;padding:8px 20px;border-radius:999px;cursor:pointer}
+  .toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+  main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;padding:20px;max-width:1200px;margin:0 auto}
+  @media (max-width:860px){main{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .card h2{font-size:18px;margin:0 0 4px;color:var(--sky)}
+  .hint{font-size:14px;color:var(--muted);margin:0 0 12px;line-height:1.7}
+  /* rules */
+  label.lst{display:block;font-weight:700;margin:12px 0 6px}
+  label.lst.pos{color:#7FD49B} label.lst.neg{color:#FF8A80}
+  .field{width:100%;background:var(--bg);border:1px solid #2A55A8;color:#F2F5FB;border-radius:10px;padding:10px 12px;font-size:17px}
+  .field:focus{outline:2px solid var(--sky);outline-offset:1px}
+  /* teach */
+  .ex{display:flex;align-items:center;gap:8px;margin:8px 0}
+  .bub{flex:1;background:#F2F5FB;color:var(--bg);border-radius:16px 16px 16px 5px;padding:8px 14px;font-size:16px;font-weight:600}
+  .lbl{border:1.5px solid;background:transparent;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700;cursor:pointer}
+  .lbl.p{border-color:var(--pos);color:#7FD49B} .lbl.n{border-color:var(--neg);color:#FF8A80}
+  .lbl.p[aria-pressed="true"]{background:var(--pos);color:#04210F}
+  .lbl.n[aria-pressed="true"]{background:var(--neg);color:#2A0705}
+  .add{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .add .field{flex:1;min-width:160px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .count{font-size:14px;color:var(--ice)}
+  .ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:5px 14px;cursor:pointer;font-size:14px}
+  /* meter */
+  .meter{text-align:center}
+  .gauge{width:100%;max-width:320px;display:block;margin:4px auto 0}
+  #needle{transition:transform .9s cubic-bezier(.34,1.4,.64,1);transform-origin:160px 170px}
+  .ends{direction:ltr;display:flex;justify-content:space-between;max-width:300px;margin:0 auto;color:var(--muted);font-size:14px;font-weight:700}
+  .verdict{font-size:34px;font-weight:800;margin:6px 0 0;min-height:52px}
+  .verdict.p{color:#7FD49B} .verdict.n{color:#FF8A80} .verdict.u{color:var(--muted);font-size:20px}
+  .sub{font-size:14px;color:var(--muted);min-height:22px;margin:0}
+  .ask{display:flex;gap:8px;margin-top:14px}
+  .ask .field{flex:1}
+  .go{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:0 22px;font-size:17px;font-weight:700;cursor:pointer}
+  .try{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center;font-size:13px;color:var(--muted)}
+  .chip{background:transparent;border:1px dashed #2A55A8;color:var(--ice);border-radius:999px;padding:3px 12px;cursor:pointer;font-size:14px}
+  .feed{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+  .fb{display:flex;align-items:center;gap:8px;background:#F2F5FB;color:var(--bg);border-radius:16px 16px 16px 5px;padding:8px 12px;font-weight:600}
+  .fb .t{flex:1}
+  .tag{font-size:12px;padding:2px 9px;border-radius:999px;font-weight:700}
+  .tag.p{background:var(--pos-soft);color:var(--pos-ink)} .tag.n{background:var(--neg-soft);color:var(--neg-ink)} .tag.u{background:#E3E8F2;color:#56627A}
+  .tag.m{background:#E1ECFF;color:#1F4FA8}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 24px;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.8}
+  footer img{width:22px;height:22px;border-radius:6px}
+  [hidden]{display:none!important}
+  :focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <img src="icon.png" alt="أيقونة القناة">
+  <h1>مقياس المزاج</h1>
+  <div class="toggle" role="group" aria-label="اختر الوضع">
+    <button id="mRules" aria-pressed="false">وضع القواعد</button>
+    <button id="mLearn" aria-pressed="true">وضع التعلم</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="rulesPanel" hidden>
+    <h2>ورقة القواعد</h2>
+    <p class="hint">اكتب الكلمات بنفسك، وافصل بينها بفاصلة. التطبيق يبحث عنها في التعليق… ولا شي غير كذا.</p>
+    <label class="lst pos" for="posWords">كلمات المدح</label>
+    <input class="field" id="posWords" placeholder="مثال: حلو، رائع، ممتاز">
+    <label class="lst neg" for="negWords">كلمات الذم</label>
+    <input class="field" id="negWords" placeholder="مثال: سيء، ممل، خطير">
+  </section>
+
+  <section class="card" id="learnPanel">
+    <h2>علّمه: صنّف التعليقات</h2>
+    <p class="hint">ما فيه قواعد هنا. اضغط «مدح» أو «ذم» لكل تعليق، والتطبيق يطلع النمط بنفسه.</p>
+    <div id="examples"></div>
+    <div class="add">
+      <input class="field" id="newEx" placeholder="أضف تعليق بلهجتك…" aria-label="تعليق جديد للتعليم">
+      <button class="lbl p" id="addP">مدح</button>
+      <button class="lbl n" id="addN">ذم</button>
+    </div>
+    <div class="row">
+      <span class="count" id="count" aria-live="polite"></span>
+      <button class="ghost" id="reset">ابدأ من جديد</button>
+    </div>
+  </section>
+
+  <section class="card meter">
+    <h2>جرّب تعليق جديد</h2>
+    <svg class="gauge" viewBox="0 0 320 190" aria-hidden="true">
+      <path d="M30 170 A130 130 0 0 1 290 170" fill="none" stroke="#1D3F8F" stroke-width="26"/>
+      <path d="M30 170 A130 130 0 0 1 95 57.4" fill="none" stroke="#F2605A" stroke-width="26"/>
+      <path d="M225 57.4 A130 130 0 0 1 290 170" fill="none" stroke="#3FBF6A" stroke-width="26"/>
+      <g id="needle"><line x1="160" y1="170" x2="160" y2="62" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+      <circle cx="160" cy="170" r="13" fill="#fff"/>
+    </svg>
+    <div class="ends"><span>ذم</span><span>مدح</span></div>
+    <p class="verdict u" id="verdict" aria-live="polite">اكتب تعليق واضغط «احكم»</p>
+    <p class="sub" id="why"></p>
+    <form class="ask" id="ask">
+      <input class="field" id="comment" placeholder="اكتب تعليق…" aria-label="التعليق المراد الحكم عليه" autocomplete="off">
+      <button class="go" type="submit">احكم</button>
+    </form>
+    <div class="try">جرّب:
+      <button class="chip" type="button">المقطع خطير!</button>
+      <button class="chip" type="button">الشرح رائع</button>
+      <button class="chip" type="button">المقطع طويل وممل</button>
+    </div>
+    <div class="feed" id="feed"></div>
+  </section>
+</main>
+
+<footer><img src="icon.png" alt=""><span>تطبيق الحلقة ١ من سلسلة تعلّم الذكاء الاصطناعي · كل شي يشتغل داخل جهازك، وما يُرسَل أي تعليق لأي مكان<br>© تعلم . تدرب — جميع الحقوق محفوظة · <a href="../" style="color:var(--sky)">كل تطبيقات القناة</a></span></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const mRules = $('mRules'), mLearn = $('mLearn'), posWords = $('posWords'), negWords = $('negWords'), rulesPanel = $('rulesPanel'), learnPanel = $('learnPanel'), comment = $('comment'), newEx = $('newEx'), addP = $('addP'), addN = $('addN');
+const EXAMPLES = [
+  'شرح خطير', 'المقطع فلّة', 'ممل وطويل', 'الصوت سيء',
+  'مو طبيعي، كفو', 'ما فهمت شي، ضيعت وقتي', 'والله إنك خطير يا بطل', 'المقطع طويل وممل'
+];
+let mode = 'learn';
+let examples = EXAMPLES.map(t => ({ text: t, label: null }));
+
+// --- text handling ---
+function norm(w){
+  w = w.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+  if (w.startsWith('و') && w.length >= 4) w = w.slice(1);
+  if (w.startsWith('ال') && w.length >= 5) w = w.slice(2);
+  return w;
+}
+function tokens(s){ return s.split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(norm).filter(Boolean); }
+function wordList(s){ return s.split(/[،,؛;\s]+/).filter(Boolean).map(norm); }
+
+// --- rules mode ---
+function judgeRules(text){
+  const pos = new Set(wordList(posWords.value)), neg = new Set(wordList(negWords.value));
+  if (!pos.size && !neg.size) return { v:'u', msg:'اكتب كلمات المدح والذم أول', why:'' };
+  let p = 0, n = 0, hits = [];
+  for (const t of tokens(text)){
+    if (pos.has(t)){ p++; hits.push(t); }
+    if (neg.has(t)){ n++; hits.push(t); }
+  }
+  if (p === n) return { v:'u', score:.5, msg:'ما لقيت كلمة من القواعد', why:'القاعدة ما تعرف وش تسوي' };
+  return { v: p > n ? 'p' : 'n', score: p > n ? .9 : .1, why: 'حسب القاعدة: لقيت «' + hits.join('، ') + '»' };
+}
+
+// --- learning mode: a tiny word-counting learner (Naive Bayes) ---
+function judgeLearn(text){
+  const lab = examples.filter(e => e.label);
+  const nP = lab.filter(e => e.label === 'p').length, nN = lab.length - nP;
+  if (!nP || !nN) return { v:'u', msg:'علّمني أول', why:'صنّف تعليقات مدح وتعليقات ذم من القائمة' };
+  const cP = {}, cN = {}; let tP = 0, tN = 0; const vocab = new Set();
+  for (const e of lab) for (const t of tokens(e.text)){
+    vocab.add(t);
+    if (e.label === 'p'){ cP[t] = (cP[t]||0) + 1; tP++; } else { cN[t] = (cN[t]||0) + 1; tN++; }
+  }
+  const V = vocab.size;
+  let lp = Math.log((nP+1)/(lab.length+2)), ln = Math.log((nN+1)/(lab.length+2)), known = 0;
+  for (const t of tokens(text)){
+    if (!vocab.has(t)) continue;
+    known++;
+    lp += Math.log(((cP[t]||0)+1)/(tP+V));
+    ln += Math.log(((cN[t]||0)+1)/(tN+V));
+  }
+  if (!known) return { v:'u', score:.5, msg:'ما مرّت علي هالكلمات', why:'علّمني أمثلة فيها كلمات مشابهة' };
+  const score = 1/(1+Math.exp(ln-lp));
+  if (Math.abs(score-.5) < .04) return { v:'u', score, msg:'محتار… نص بنص', why:'' };
+  return { v: score > .5 ? 'p' : 'n', score, why: 'تعلّم من ' + toAr(lab.length) + ' أمثلة' };
+}
+
+// --- UI ---
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const toAr = n => String(n).replace(/\d/g, d => AR[d]);
+const NAME = { p:'مدح', n:'ذم', u:'؟' };
+
+function renderExamples(){
+  const box = document.getElementById('examples');
+  box.innerHTML = '';
+  examples.forEach((e, i) => {
+    const row = document.createElement('div'); row.className = 'ex';
+    const b = document.createElement('span'); b.className = 'bub'; b.textContent = '«' + e.text + '»';
+    row.append(b);
+    for (const k of ['p','n']){
+      const btn = document.createElement('button');
+      btn.className = 'lbl ' + k; btn.textContent = NAME[k];
+      btn.setAttribute('aria-pressed', e.label === k);
+      btn.setAttribute('aria-label', NAME[k] + ': ' + e.text);
+      btn.onclick = () => { e.label = e.label === k ? null : k; renderExamples(); };
+      row.append(btn);
+    }
+    box.append(row);
+  });
+  const n = examples.filter(e => e.label).length;
+  document.getElementById('count').textContent = n ? 'تعلّم من ' + toAr(n) + ' أمثلة' : 'ما تعلّم شي للحين';
+}
+
+// decided verdicts land inside the coloured zone (beyond ±30°); stronger confidence swings further
+function setNeedle(score, v){
+  const conf = Math.min(1, Math.abs(2 * score - 1));
+  const deg = v === 'p' ? 38 + 42 * conf : v === 'n' ? -(38 + 42 * conf) : (score - .5) * 50;
+  document.getElementById('needle').style.transform = 'rotate(' + deg + 'deg)';
+}
+
+function judge(text){
+  text = text.trim(); if (!text) return;
+  const r = mode === 'rules' ? judgeRules(text) : judgeLearn(text);
+  const v = document.getElementById('verdict');
+  v.className = 'verdict ' + r.v;
+  v.textContent = r.v === 'u' ? (r.msg || 'ما أدري') : (r.v === 'p' ? '✓ مدح' : '✗ ذم');
+  document.getElementById('why').textContent = r.why || '';
+  setNeedle(r.score ?? .5, r.v);
+  const f = document.createElement('div'); f.className = 'fb';
+  f.innerHTML = '<span class="t"></span><span class="tag m"></span><span class="tag ' + r.v + '"></span>';
+  f.children[0].textContent = '«' + text + '»';
+  f.children[1].textContent = mode === 'rules' ? 'قواعد' : 'تعلّم';
+  f.children[2].textContent = NAME[r.v];
+  const feed = document.getElementById('feed');
+  feed.prepend(f);
+  while (feed.children.length > 5) feed.lastChild.remove();
+}
+
+function setMode(m){
+  mode = m;
+  mRules.setAttribute('aria-pressed', m === 'rules');
+  mLearn.setAttribute('aria-pressed', m === 'learn');
+  rulesPanel.hidden = m !== 'rules';
+  learnPanel.hidden = m !== 'learn';
+  const v = document.getElementById('verdict');
+  v.className = 'verdict u'; v.textContent = 'اكتب تعليق واضغط «احكم»';
+  document.getElementById('why').textContent = '';
+  setNeedle(.5);
+}
+
+mRules.onclick = () => setMode('rules');
+mLearn.onclick = () => setMode('learn');
+document.getElementById('ask').onsubmit = ev => { ev.preventDefault(); judge(comment.value); comment.select(); };
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => { comment.value = c.textContent; judge(c.textContent); });
+function addEx(k){
+  const t = newEx.value.trim(); if (!t) return;
+  examples.push({ text: t, label: k }); newEx.value = ''; renderExamples();
+}
+addP.onclick = () => addEx('p');
+addN.onclick = () => addEx('n');
+document.getElementById('reset').onclick = () => {
+  examples = EXAMPLES.map(t => ({ text: t, label: null }));
+  renderExamples(); document.getElementById('feed').innerHTML = ''; setMode('learn');
+};
+renderExamples(); setNeedle(.5);
+}
+</script>
+</body>
+</html>
